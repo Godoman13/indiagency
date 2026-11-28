@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr" class="is-home">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17202E">
+  <link rel="icon" href="favicon-indi.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://indiagency.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Indi Agency">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://indiagency.fr/">
+  <title data-en="Indi Agency — Websites built with AI, for humans">Indi Agency — Sites web conçus avec l'IA, pour les humains</title>
+  <meta name="description" content="Indi Agency conçoit des sites web avec l'aide de l'intelligence artificielle, sans jamais perdre de vue les personnes derrière chaque commerce. Bluffant, rapide, moins cher."
+        data-en-content="Indi Agency designs websites with the help of artificial intelligence, without ever losing sight of the people behind every business. Stunning, fast, more affordable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Intro : un mot sur le liquide flou ([x] = lettre en italique) -->
+  <div class="loader" aria-hidden="true">
+    <p class="loader-word" data-phrase="h[e]y">hey</p>
+  </div>
+
+  <div class="cursor" aria-hidden="true"></div>
+
+  <main class="stage">
+    <canvas class="bg" aria-hidden="true"></canvas>
+
+    <header class="nav">
+      <a href="#" class="logo" aria-label="Indi Agency — accueil" data-en-label="Indi Agency — home">
+        <!-- emplacement du logo de verre, dessiné par le fond WebGL ; le SVG ne sert que sans WebGL -->
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 210 330"><circle cx="104" cy="46" r="42"/><line x1="104" y1="140" x2="42" y2="290"/><line x1="104" y1="140" x2="169" y2="290"/></svg>
+        </span>
+        <strong>indi</strong> agency
+      </a>
+
+      <nav class="lang" aria-label="Langue" data-en-label="Language">
+        <span class="lang-bar" aria-hidden="true"></span>
+        <a href="#" data-lang="fr" aria-current="true">FR</a>
+        <a href="#" data-lang="en">EN</a>
+      </nav>
+
+      <nav class="menu" aria-label="Navigation principale" data-en-label="Main navigation" data-email="bonjour@indiagency.fr">
+        <a href="travaux.html" data-text="TRAVAUX" data-en-text="WORK"><span data-en="WORK">TRAVAUX</span></a>
+        <a href="manifeste.html" data-text="MANIFESTE" data-en-text="MANIFESTO"><span data-en="MANIFESTO">MANIFESTE</span></a>
+        <a href="methode.html" data-text="MÉTHODE" data-en-text="METHOD"><span data-en="METHOD">MÉTHODE</span></a>
+        <a href="equipe.html" data-text="ÉQUIPE" data-en-text="TEAM"><span data-en="TEAM">ÉQUIPE</span></a>
+        <a href="contact.html" data-text="CONTACT"><span>CONTACT</span></a>
+      </nav>
+    </header>
+
+    <!-- [x] = lettre en italique. Ordre et texte des phrases : modifiables ici. -->
+    <h1 class="headline"
+        data-phrases='["Huma[i]n, Augmenté par l&#39;IA", "Bluffant, à chaque p[i]xel", "Rap[i]de, du brief au lancement", "Moins cher, plus d&#39;amb[i]tion", "Pensé pour votre comm[e]rce"]'
+        data-en-phrases='["Hum[a]n, Augmented by AI", "Stunning, down to every p[i]xel", "Fast, from br[i]ef to launch", "Cheaper, more amb[i]tion", "Made for your bus[i]ness"]'>
+      Humain, Augmenté par l'IA
+    </h1>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

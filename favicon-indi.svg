@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -20 330 330">
+  <!-- Indi mark: olive head, yellow and blue legs, teal where they cross -->
+  <defs>
+    <mask id="o" maskUnits="userSpaceOnUse"><line x1="104" y1="140" x2="42" y2="270" stroke="#fff" stroke-width="68" stroke-linecap="round"/></mask>
+  </defs>
+  <line x1="104" y1="140" x2="42" y2="270" stroke="#FFD84A" stroke-width="68" stroke-linecap="round"/>
+  <line x1="104" y1="140" x2="169" y2="270" stroke="#456B9C" stroke-width="68" stroke-linecap="round"/>
+  <line x1="104" y1="140" x2="169" y2="270" stroke="#45636C" stroke-width="68" stroke-linecap="round" mask="url(#o)"/>
+  <circle cx="104" cy="46" r="42" fill="#55692D"/>
+</svg>
