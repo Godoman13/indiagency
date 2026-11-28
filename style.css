@@ -41,6 +41,9 @@ a { color: inherit; text-decoration: none; }
 /* ---------- Stage ---------- */
 .stage { position: fixed; inset: 0; overflow: hidden; touch-action: none; }
 .bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* inner pages scroll: on phones the address bar slides in and out while scrolling, which resized the
+   full-screen canvas on every swipe (the stutter). Sized to the largest viewport, it never changes. */
+.page .stage { bottom: auto; height: 100vh; height: 100lvh; }
 .bg.is-fallback {
   background:
     radial-gradient(45% 60% at 78% 38%, rgba(255,216,77,.45), transparent 70%),

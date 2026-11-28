@@ -292,7 +292,11 @@
   const showCursor = fine && !reduce;
   const cx = showCursor && gsap.quickTo(cursor, 'x', { duration: 0.3, ease: 'power3' });
   const cy = showCursor && gsap.quickTo(cursor, 'y', { duration: 0.3, ease: 'power3' });
-  const restPress = () => (bg.hover ? 1.45 : 1);
+  // phones and tablets, inner pages: the drop only appears where you tap, then melts away (it got in the way of reading)
+  const tapOnly = !fine && document.body.classList.contains('page');
+  const HIDDEN = -1; // negative size: the drop's edge (and its contact shadow) is pushed well away from every pixel
+  if (tapOnly) bg.press = HIDDEN;
+  const restPress = () => (tapOnly ? HIDDEN : bg.hover ? 1.45 : 1);
 
   // across pages, the drop and the dot start under the mouse: the browser gives no pointer position
   // until the mouse moves, so remember where it was when the previous page was left
@@ -320,18 +324,26 @@
     lastClient = { x: e.clientX, y: e.clientY };
     [P.tx, P.ty] = toP(e.clientX, e.clientY);
     P.seen = true; P.touch = e.pointerType === 'touch'; P.last = performance.now();
-    gsap.to(bg, { press: 1.8, duration: 0.9, ease: 'expo.out', overwrite: 'auto' });
+    if (tapOnly) { P.x = P.tx; P.y = P.ty; P.vx = P.vy = 0; } // born under the finger, no fly-in
+    gsap.to(bg, { press: tapOnly ? 1.4 : 1.8, duration: tapOnly ? 0.6 : 0.9, ease: 'expo.out', overwrite: 'auto' });
+  });
+  // a touch that turns into a scroll is cancelled: the drop just fades, no ripple
+  addEventListener('pointercancel', () => {
+    gsap.to(bg, { press: restPress(), duration: 0.5, ease: 'power2.in', overwrite: 'auto' });
   });
   addEventListener('pointerup', () => {
-    gsap.to(bg, { press: restPress(), duration: 1.6, ease: 'elastic.out(1, 0.32)', overwrite: 'auto' });
+    if (tapOnly) gsap.timeline({ overwrite: 'auto' })
+      .to(bg, { press: 1.15, duration: 0.9, ease: 'elastic.out(1, 0.32)' })
+      .to(bg, { press: HIDDEN, duration: 1.1, ease: 'power2.in' }, 0.9);
+    else gsap.to(bg, { press: restPress(), duration: 1.6, ease: 'elastic.out(1, 0.32)', overwrite: 'auto' });
     bg.rx = P.x; bg.ry = P.y;
     gsap.fromTo(bg, { rip: 0 }, { rip: 10, duration: 10, ease: 'none' });
     gsap.fromTo(bg, { kick: 0.7 }, { kick: 0, duration: 1.8, ease: 'power2.out' });
   });
   // over links the drop swells, like a lens hovering the word
   $$('a').forEach(a => {
-    a.addEventListener('pointerenter', () => { bg.hover = true; cursor.classList.add('is-hover'); gsap.to(bg, { press: 1.45, duration: 1, overwrite: 'auto' }); });
-    a.addEventListener('pointerleave', () => { bg.hover = false; cursor.classList.remove('is-hover'); gsap.to(bg, { press: 1, duration: 1.2, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' }); });
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'touch') return; bg.hover = true; cursor.classList.add('is-hover'); gsap.to(bg, { press: 1.45, duration: 1, overwrite: 'auto' }); });
+    a.addEventListener('pointerleave', e => { if (e.pointerType === 'touch') return; bg.hover = false; cursor.classList.remove('is-hover'); gsap.to(bg, { press: 1, duration: 1.2, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' }); });
   });
 
   /* ---------- Split text ---------- */
