@@ -1,0 +1,26 @@
+# Publishes the site on the OVH hosting (indiagency.fr) every time `main` changes.
+# The SFTP password is the GitHub secret FTP_PASSWORD (repo Settings → Secrets and variables → Actions):
+# it never appears in this file or in the logs.
+name: Mise en ligne OVH
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # also a "Run workflow" button in the Actions tab
+
+concurrency: deploy # never two uploads at the same time
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Envoi des fichiers sur OVH (SFTP)
+        env:
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          # mirror -R: upload the repo into the hosting's www folder; .git, .github and .gitignore stay out
+          lftp -u indiagh --env-password sftp://ftp.cluster129.hosting.ovh.net \
+            -e "set sftp:auto-confirm yes; set net:max-retries 2; mirror -R --verbose --exclude-glob .git* ./ www/; bye"
