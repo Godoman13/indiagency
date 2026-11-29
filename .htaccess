@@ -35,6 +35,7 @@ ErrorDocument 404 /404.html
   ExpiresByType image/svg+xml "access plus 1 day"
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/png "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 week"
 </IfModule>
 
 # Basic security headers
