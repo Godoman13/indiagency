@@ -18,6 +18,9 @@
   <title data-en="Method - Indi Agency">Méthode - Indi Agency</title>
   <meta data-en-content="Our four-step method: listening, AI-augmented exploration, design and development, launch. AI speeds things up, humans decide." name="description" content="Notre méthode en quatre temps : écoute, exploration augmentée par l'IA, design et développement, lancement. L'IA accélère, l'humain décide.">
   <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Safari paints the page before the scripts at the end of <body> run: keep the animated texts hidden until
+       page.js has set their start state, otherwise they show, vanish, then fade back in -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-wait');</script>
   <link rel="stylesheet" href="/style.css?v=dev">
 </head>
 <!-- data-drops="pointer": only the pointer drop, no big drops · data-dim: darkens the liquid for reading -->

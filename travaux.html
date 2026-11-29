@@ -19,6 +19,9 @@
   <meta name="description" content="Nos réalisations : une pizzeria Belle Époque, une application web apaisante, un site simple pensé pour les personnes âgées. Et pourquoi on les a faits comme ça."
         data-en-content="Our work: a Belle Époque pizzeria, a soothing web app, a simple site designed for older people. And why we made them this way.">
   <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Safari paints the page before the scripts at the end of <body> run: keep the animated texts hidden until
+       page.js has set their start state, otherwise they show, vanish, then fade back in -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-wait');</script>
   <link rel="stylesheet" href="/style.css?v=dev">
 </head>
 <!-- data-drops="pointer": only the pointer drop, no big drops · data-dim: darkens the liquid for reading -->

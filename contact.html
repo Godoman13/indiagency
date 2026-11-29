@@ -19,6 +19,9 @@
   <meta name="description" content="Un projet de site pour votre commerce ? Écrivez à Indi Agency, on vous répond personnellement."
         data-en-content="A website project for your business? Write to Indi Agency, we answer personally.">
   <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Safari paints the page before the scripts at the end of <body> run: keep the animated texts hidden until
+       page.js has set their start state, otherwise they show, vanish, then fade back in -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-wait');</script>
   <link rel="stylesheet" href="/style.css?v=dev">
 </head>
 <!-- data-drops="pointer": only the pointer drop, no big drops · data-dim: darkens the liquid for reading -->

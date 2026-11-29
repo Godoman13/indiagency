@@ -18,6 +18,9 @@
   <title data-en="Team - Indi Agency">Équipe - Indi Agency</title>
   <meta data-en-content="Indi is Julia and Eliot: a creative couple who already founded Aurore, passionate about design, pushing AI very far without ever letting go of the human connection." name="description" content="Indi, c'est Julia et Eliot : un couple de créatifs qui a déjà fondé Aurore, passionnés de design, qui pousse l'IA très loin sans jamais lâcher le relationnel.">
   <link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Safari paints the page before the scripts at the end of <body> run: keep the animated texts hidden until
+       page.js has set their start state, otherwise they show, vanish, then fade back in -->
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reveal-wait');</script>
   <link rel="stylesheet" href="/style.css?v=dev">
 </head>
 <!-- data-drops="pointer": only the pointer drop, no big drops · data-dim: darkens the liquid for reading -->

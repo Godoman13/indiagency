@@ -60,6 +60,8 @@
   }
 
   if (reduce) return;
+  // from here on GSAP sets every reveal's start state in this same task, so nothing can be painted in between
+  document.documentElement.classList.remove('reveal-wait');
 
   // step contents slide up as they arrive (transform only: their opacity belongs to the CSS active state)
   steps.forEach(s => gsap.from(s.querySelectorAll('.mstep-tag, .mstep-text, .mstep-out'), { y: 40, stagger: 0.1, duration: 1.25,
