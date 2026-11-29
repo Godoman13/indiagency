@@ -62,11 +62,11 @@
 
       float sdCapsule(vec2 p, vec2 a, vec2 b, float r){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
       float smin(float a, float b, float k){ float h=clamp(.5+.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
-      // the Indi mark from the logo's SVG (viewBox 210x330), centred, spans y in [-1,1]
+      // the Indi mark from the logo's SVG (head + two capsule legs, logo 1.svg units), centred, spans y in [-1,1]
       float logoSD(vec2 p){
-        vec2 q = vec2(p.x, -p.y)*165. + vec2(105.,165.);
-        float d = smin(length(q-vec2(104.,46.)) - 42., sdCapsule(q, vec2(104.,140.), vec2(42.,290.), 34.), 6.);
-        return smin(d, sdCapsule(q, vec2(104.,140.), vec2(169.,290.), 34.), 6.)/165.;
+        vec2 q = vec2(p.x, -p.y)*61.7 + vec2(72.2,77.2);
+        float d = smin(length(q-vec2(71.66,34.16)) - 16.46, sdCapsule(q, vec2(72.19,72.35), vec2(47.36,123.65), 13.54), 2.2);
+        return smin(d, sdCapsule(q, vec2(72.19,72.35), vec2(97.02,123.71), 13.54), 2.2)/61.7;
       }
 
       float S, RA, RB; vec2 A, B;   // set once per pixel in main()

@@ -59,7 +59,8 @@ a { color: inherit; text-decoration: none; }
 }
 .logo { display: inline-flex; align-items: center; font-size: 17px; line-height: 1; letter-spacing: -0.01em; }
 .logo-mark { display: inline-block; width: 23px; height: 36px; margin: -9px 12px -9px 0; }
-.logo-mark svg { width: 100%; height: 100%; overflow: visible; fill: #fff; stroke: #fff; stroke-width: 68; stroke-linecap: round; }
+.logo-mark svg { width: 100%; height: 100%; overflow: visible; fill: #fff; stroke: #fff; stroke-width: 27.08; stroke-linecap: round; }
+.logo-mark svg circle { stroke: none; }   /* the head is a plain disc; only the legs are drawn as round-capped strokes */
 .has-gl .logo-mark svg { visibility: hidden; } /* the glass version is drawn by the background */
 .logo strong { font-weight: 600; font-size: 21px; letter-spacing: -0.03em; margin-right: 4px; }
 
