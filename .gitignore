@@ -1,2 +1,5 @@
 .DS_Store
 .claude/
+
+# print files: kept locally, never uploaded to the site
+impression/

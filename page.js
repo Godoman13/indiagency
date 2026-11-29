@@ -61,9 +61,6 @@
 
   if (reduce) return;
 
-  // empty project slots rise one after the other
-  gsap.from('.slot', { y: 60, autoAlpha: 0, stagger: 0.12, duration: 1.4, scrollTrigger: { trigger: '.slots', start: 'top 85%' } });
-
   // step contents slide up as they arrive (transform only: their opacity belongs to the CSS active state)
   steps.forEach(s => gsap.from(s.querySelectorAll('.mstep-tag, .mstep-text, .mstep-out'), { y: 40, stagger: 0.1, duration: 1.25,
     scrollTrigger: { trigger: s, start: 'top 80%' } }));
